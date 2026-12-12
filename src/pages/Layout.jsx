@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, Navigate } from "react-router-dom";
 import SideBar from "../components/sidebar/SideBar";
 
 import { AdminContext } from "../utils/AdminContext";
@@ -10,8 +10,7 @@ import Loading from "../components/Loading";
 
 function Layout() {
   const { showDeletePopup, setShowDeletePopup } = useContext(AdminContext);
-  const { loading, user, refetch } = useGetUserInfo();
-  const navigate = useNavigate();
+  const { loading, user } = useGetUserInfo();
 
   if (loading) {
     return (
@@ -21,9 +20,8 @@ function Layout() {
     );
   }
 
-  if (!user) {
-    navigate("/login");
-    return null;
+  if (!user || user.role !== "admin") {
+    return <Navigate to="/login" replace />;
   }
   return (
     <div className="flex h-screen">
